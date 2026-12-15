@@ -1,0 +1,90 @@
+/*
+ * Side menu sections. Each section is a category with its own colour and icon:
+ *   (top, no heading) Dashboard · New entry · My entries · Inbox
+ *   Stakeholders (blue) · Checks & compliance (green) · Insights (magenta) · Administration (purple)
+ * The heading is a coloured band with an icon; the menus of that section sit under it,
+ * indented, with a line in the section colour. The colours are set by the engine
+ * (SECS in v4-engine.js) as --sc (strong colour) and --sb (light background).
+ * On "Who sees what" the same sections appear as coloured group rows in the table.
+ */
+.side .grp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+}
+.sh {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sc);
+  font:
+    800 11.5px Inter,
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.side .sh {
+  margin: 0 0 2px;
+  padding: 8px 8px;
+  border-radius: 10px;
+  background: var(--sb);
+}
+.sh .si {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--sc);
+  color: #fff;
+}
+.sh .si svg {
+  display: block;
+}
+.side .grp > button {
+  margin-left: 14px;
+  padding-left: 12px;
+  border-left: 3px solid var(--sb);
+  border-radius: 0 10px 10px 0;
+}
+.side .grp > button[aria-current='page'] {
+  border-left-color: var(--sc);
+}
+.pm tr.sec th {
+  padding: 9px 14px;
+  background: var(--sb);
+}
+.pm tr.sec .sh {
+  display: inline-flex;
+}
+/* Narrow screens: the menu is one scrolling row; each section starts with its coloured icon */
+@media (max-width: 900px) {
+  .side .grp {
+    display: contents;
+  }
+  .side .sh {
+    position: relative; /* keeps the hidden label inside the scrolling menu row */
+    flex: none;
+    align-self: center;
+    margin: 0 0 0 10px;
+    padding: 0;
+    background: none;
+  }
+  .side .sh .sl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .side .grp > button {
+    margin-left: 0;
+    padding-left: 12px;
+    border-left: 0;
+    border-radius: 10px;
+  }
+}

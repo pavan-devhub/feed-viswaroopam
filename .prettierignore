@@ -1,0 +1,5 @@
+dist
+node_modules
+# Kept exactly as in the V4 file
+src/data/taxonomy.json
+src/lib/qrcode.js

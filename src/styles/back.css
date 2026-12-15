@@ -1,0 +1,55 @@
+/*
+ * Back button row (Back button + breadcrumb) at the top of every screen after login.
+ * It stays just under the orange top bar while the page scrolls, so Back is always in reach.
+ */
+.pagenav {
+  position: sticky;
+  top: 60px; /* height of the sticky top bar */
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: -20px -32px 6px;
+  padding: 12px 32px 8px;
+  background: var(--bg);
+}
+.pagenav .crumb {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--gt);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.back span {
+  font-size: 17px;
+  line-height: 1;
+}
+.back:hover:not(:disabled) {
+  border-color: var(--g);
+  background: #fff3e3;
+}
+.back:disabled {
+  color: var(--mut);
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 900px) {
+  .pagenav {
+    margin: -16px -16px 6px;
+    padding: 10px 16px 6px;
+  }
+}

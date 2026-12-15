@@ -1,0 +1,102 @@
+/*
+ * View tabs on the merged menus (one look for all of them):
+ *   Approvals = Pending · Returned · Rejected      Database  = All records · By category
+ *   Documents = Verification · Expiry dates        Reports   = Charts · MIS tables
+ *   Inbox     = Messages · Reminders
+ * Each tab shows a count (or an icon when a count would mean nothing) and its name.
+ * Colours match the status pills used in the lists: saffron by default, amber (.ret) for
+ * "needs attention soon", red (.rejd) for rejected. Two-tab bars keep the same tab width.
+ */
+.aprtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 8px;
+}
+.aprtabs button {
+  --k: var(--gt);
+  --kb: #ffebd2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.aprtabs button.ret {
+  --k: #8a5a00;
+  --kb: #fff1cc;
+}
+.aprtabs button.rejd {
+  --k: var(--err);
+  --kb: #fce8e6;
+}
+.aprtabs button b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--kb);
+  color: var(--k);
+  font:
+    700 18px Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.aprtabs button:hover {
+  border-color: var(--k);
+}
+.aprtabs button[aria-pressed='true'] {
+  border-color: var(--k);
+  background: var(--kb);
+  box-shadow: inset 0 -4px 0 var(--k);
+}
+.aprtabs button[aria-pressed='true'] b {
+  background: var(--k);
+  color: #fff;
+}
+.aprhint {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--mut);
+}
+/* Phones: keep the three tabs in one compact row (count above the label). */
+@media (max-width: 600px) {
+  .aprtabs {
+    gap: 8px;
+  }
+  .aprtabs button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 6px;
+    font-size: 13px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .aprtabs button b {
+    min-width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+}
+/* Icon instead of a count (Database, Reports) */
+.aprtabs button b.ico svg {
+  display: block;
+}
+/* Phones: a two-tab bar uses the full width */
+@media (max-width: 600px) {
+  .aprtabs.n2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
